@@ -1,72 +1,57 @@
 # Geofence
 
-**Website:** https://renbb1016.github.io/Geofence/
+**Website:** https://teacupvv.github.io/Geofence/
 
-Draw the track boundaries on the website, and the computer connected to the
-car gets them automatically. No editing files by hand.
+Draw track boundaries on the website and send the selected track to the car through Supabase.
 
-## How it works
+## Repository layout
 
-1. You draw the outer and inner boundaries on the website, save them as a track, and press **Send Track to Car**.
-2. The boundaries are stored online in a Supabase database.
-3. When you run `computer_end_code.py` on the laptop, it copies them from the database
-   into `coordinates.csv`.
-4. It then sends `coordinates.csv` to the Pico.
+| Folder / file | Purpose |
+|---|---|
+| `website/` | Website source (`index.html)); deployed with GitHub Pages |
+| `supabase/` | Database schema and Supabase setup |
+| `pico_code/` | Raspberry Pi Pico firmware and CMake project |
+| `computer_end/` | Laptop-side Python program and its environment template |
+| `.github/workflows/` | GitHub Actions deployment workflow |
+| `.vscode/` | Repository-level editor settings |
+
+## How the system works
 
 ```
-Website  ->  Supabase  ->  computer_end_code.py  ->  coordinates.csv  ->  Pico
+Website -> Supabase -> computer_end/computer_end_code.py
+        -> coordinates.csv -> Raspberry Pi Pico
 ```
+
+1. Draw and save the outer and inner boundaries on the website.
+2. Select a track and send it to the car.
+3. The laptop program reads the active boundaries from Supabase, writes them to `coordinates.csv`, and sends them to the Pico.
+4. The Pico runs the received track boundaries.
 
 ## Using the website
 
-Swipe up (or press the arrow) on the welcome screen, then choose **Create Track** or **Load Track**.
+Open the [Geofence website](https://teacupvv.github.io/Geofence/). Create or load a track, then use **Send Track to Car** to set the active boundaries.
 
-**Create a track**
-1. Click **Outer Bounds**, then **+** to start a new bound.
-2. Click the map (or press the location button on the map) to drop at least 3 pins, then click **Finish Bound**.
-3. Use **<** to go back, and do the same under **Inner Bounds** (optional).
-4. Click **Finish Track**, type a name and save. Saving with an existing name updates that track.
+## Running the laptop program
 
-**Send it to the car**
-1. From the menu, click **Load Track** and pick the track. It previews on the map.
-2. Click **Send Track to Car** and confirm. The top right shows what the car is using.
+1. Copy `computer_end/.env.example` to `computer_end/.env`.
+2. Fill in the Supabase URL and anon key.
+3. Install the Python dependencies required by the laptop program (including `pyserial`).
+4. From the repository root, run:
 
-From **Load Track** you can also **Load Into Editor** to change a track, or **Delete Selected Track** (asks first).
-
-Made a mistake? Hover over a pin (or tap it on a phone) and click the red **×** to delete just that pin, drag
-the pin to move it, or type new coordinates in the pin list while editing a bound.
-**Show Coordinates** lists every point, and **Clear** removes the outer bound, inner bound, or everything.
-The 📍 button on the map hides or shows the pins.
-
-Outer bound pins are blue and inner bound pins are orange. Pins are numbered in order.
-
-You can draw several outer and inner bounds, but only the first outer bound and the first inner bound
-are saved and sent to the car.
-
-## Running it on the laptop
-
-First time only:
-- Copy `.env.example` to `.env` and fill in the Supabase URL and anon key.
-
-Every time:
-```
-python computer_end_code.py
+```bash
+python computer_end/computer_end_code.py
 ```
 
-The boundaries are only fetched when the program starts, so restart it after
-setting new ones on the website.
+The program stores its CSV beside the Python script by default. Restart it after sending a new track to the car.
 
-If the internet is down, the program prints a warning and sends the last saved
-`coordinates.csv`, so check for that warning if the car should be using new
-boundaries. It also refuses to save bad or incomplete boundaries.
+## Supabase
 
-## Files
+The database setup is in `supabase/schema.sql`. Run it in the Supabase SQL Editor when setting up the database.
 
-| File | What it does |
-|------|--------------|
-| `index.html` | The website |
-| `computer_end_code.py` | Copies the selected track from Supabase into `coordinates.csv`, sends it to the Pico and logs GPS data |
-| `supabase/schema.sql` | Sets up the database (paste into Supabase SQL Editor and run once) |
-| `.env.example` | Template for the laptop's settings |
+## Raspberry Pi Pico
 
-Never put the Supabase `service_role` / secret key in any of these files.
+Open `pico_code/` as the Pico SDK / CMake project in VS Code. The firmware communicates with the laptop program over USB serial.
+
+## Important
+
+Never commit the real `.env` file or a Supabase service-role/secret key. Use the public anon key with the database policies configured for this project.
