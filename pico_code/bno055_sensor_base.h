@@ -1,4 +1,4 @@
-// bno055_base.h Minimal driver for Bosch BNO055 nine degree of
+// bno055_sensor_base.h Minimal driver for Bosch BNO055 nine degree of
 // freedom inertial measurement unit module with sensor fusion.
 
 // The MIT License (MIT)
