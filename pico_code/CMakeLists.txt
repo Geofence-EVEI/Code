@@ -27,8 +27,8 @@ pico_sdk_init()
 
 add_executable(main
     main.cpp
-    bno055.cpp
-    bno055_base.cpp
+    bno055_sensor.cpp
+    bno055_sensor_base.cpp
 )
 
 target_link_libraries(main
@@ -38,7 +38,7 @@ target_link_libraries(main
     hardware_irq
 )
 
-# USB serial is used to talk to computer_end_code.py.
+# USB serial is used to talk to geofence_bridge.py.
 # UART0 is used by the GPS, so stdio over UART is turned off.
 pico_enable_stdio_usb(main 1)
 pico_enable_stdio_uart(main 0)
