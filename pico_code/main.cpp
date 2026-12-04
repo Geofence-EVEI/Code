@@ -48,7 +48,7 @@ Aadhavan Srinivasan: srini193@purdue.edu
 #include "hardware/irq.h"
 #include "hardware/uart.h"
 
-#include "bno055.h"  // BNO055 driver (bno055.cpp / bno055_base.cpp)
+#include "bno055_sensor.h"  // BNO055 driver (bno055_sensor.cpp / bno055_sensor_base.cpp)
 
 // INT_MAX in the Python version (renamed because INT_MAX is already a C macro)
 constexpr double INT_MAX_COORD = 10000;
@@ -135,7 +135,7 @@ static bool restart_requested = false;
 
 // Reads whatever the computer has sent without waiting. Once the geofence is running
 // nothing else reads the USB serial port, so without this its buffer fills up and
-// computer_end_code.py gets a "Write timeout" the next time it sends START.
+// geofence_bridge.py gets a "Write timeout" the next time it sends START.
 static void poll_usb_for_start() {
     static std::string line;
     while (true) {
