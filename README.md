@@ -18,7 +18,7 @@ Draw track boundaries on the website and send the selected track to the car thro
 ## How the system works
 
 ```
-Website -> Supabase -> computer_end/geofence_bridge.py
+Website -> Supabase -> computer_end/computer_end_code.py
         -> coordinates.csv -> Raspberry Pi Pico
 ```
 
@@ -39,7 +39,7 @@ Open the [Geofence website](https://teacupvv.github.io/Geofence/). Create or loa
 4. From the repository root, run:
 
 ```bash
-python computer_end/geofence_bridge.py
+python computer_end/computer_end_code.py
 ```
 
 The program stores its CSV beside the Python script by default. Restart it after sending a new track to the car.
