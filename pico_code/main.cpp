@@ -135,7 +135,7 @@ static bool restart_requested = false;
 
 // Reads whatever the computer has sent without waiting. Once the geofence is running
 // nothing else reads the USB serial port, so without this its buffer fills up and
-// geofence_bridge.py gets a "Write timeout" the next time it sends START.
+// computer_end_code.py gets a "Write timeout" the next time it sends START.
 static void poll_usb_for_start() {
     static std::string line;
     while (true) {
@@ -481,7 +481,7 @@ std::pair<Polygon, Polygon> dataReceive() {
         break;
     }
 
-    // Temporary Geofence For testing purposes - Use computer-end-code.py for real Geofence Values
+    // Temporary Geofence For testing purposes - Use computer_end_code.py for real Geofence Values
     // value = "OUTER, 40.39123253146508, -86.82833099365233, 40.365601883498044, -86.97458648681639, 40.42417189314546, -87.00067901611327, 40.468065962237894, -86.85236358642577, 40.428353515662465, -86.79743194580077, INNER";
 
     std::vector<std::string> coordinateList = py_split(value, ", ");
