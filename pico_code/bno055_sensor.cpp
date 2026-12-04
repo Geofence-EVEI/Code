@@ -31,7 +31,7 @@
 // This port copyright (c) Peter Hinch 2019
 // Ported from MicroPython (bno055.py) to C++ for the Raspberry Pi Pico SDK.
 
-#include "bno055.h"
+#include "bno055_sensor.h"
 
 #include "pico/stdlib.h"
 
