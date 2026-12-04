@@ -1,6 +1,6 @@
 # Geofence
 
-**Website:** https://teacupvv.github.io/Geofence/
+**Website:** https://Geofence-EVEI.github.io/Geofence/
 
 Draw track boundaries on the website and send the selected track to the car through Supabase.
 
@@ -29,7 +29,7 @@ Website -> Supabase -> computer_end/computer_end_code.py
 
 ## Using the website
 
-Open the [Geofence website](https://teacupvv.github.io/Geofence/). Create or load a track, then use **Send Track to Car** to set the active boundaries.
+Open the [Geofence website](https://Geofence-EVEI.github.io/Geofence/). Create or load a track, then use **Send Track to Car** to set the active boundaries.
 
 ## Running the laptop program
 
