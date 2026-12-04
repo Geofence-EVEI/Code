@@ -34,7 +34,7 @@
 #pragma once
 
 #include <vector>
-#include "bno055_base.h"
+#include "bno055_sensor_base.h"
 
 constexpr int CONFIG_MODE = 0x00;
 constexpr int ACCONLY_MODE = 0x01;
