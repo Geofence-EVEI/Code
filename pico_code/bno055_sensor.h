@@ -1,4 +1,4 @@
-// bno055.h Driver for Bosch nine degree of freedom inertial
+// bno055_sensor.h Driver for Bosch nine degree of freedom inertial
 // measurement unit module with sensor fusion.
 
 // The MIT License (MIT)
