@@ -29,9 +29,9 @@
 // Original Author: Radomir Dopieralski
 // Ported to MicroPython and extended by Peter Hinch
 // This port copyright (c) Peter Hinch 2019
-// Ported from MicroPython (bno055_base.py) to C++ for the Raspberry Pi Pico SDK.
+// Ported from MicroPython (bno055_sensor_base.py) to C++ for the Raspberry Pi Pico SDK.
 
-#include "bno055_base.h"
+#include "bno055_sensor_base.h"
 
 #include <algorithm>
 #include "pico/stdlib.h"
